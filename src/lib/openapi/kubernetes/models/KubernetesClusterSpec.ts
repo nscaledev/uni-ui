@@ -57,7 +57,7 @@ import {
  */
 export interface KubernetesClusterSpec {
     /**
-     * The region to provision the cluster in.
+     * A region ID.
      * @type {string}
      * @memberof KubernetesClusterSpec
      */
