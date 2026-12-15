@@ -74,6 +74,12 @@ export interface FlavorSpec {
      * @memberof FlavorSpec
      */
     gpu?: GpuSpec;
+    /**
+     * When true, a server using this flavor must specify an infrastructureRef to identify the target host.
+     * @type {boolean}
+     * @memberof FlavorSpec
+     */
+    pinnedOnly?: boolean;
 }
 
 /**
@@ -106,6 +112,7 @@ export function FlavorSpecFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'disk': json['disk'],
         'architecture': ArchitectureFromJSON(json['architecture']),
         'gpu': !exists(json, 'gpu') ? undefined : GpuSpecFromJSON(json['gpu']),
+        'pinnedOnly': !exists(json, 'pinnedOnly') ? undefined : json['pinnedOnly'],
     };
 }
 
@@ -125,6 +132,7 @@ export function FlavorSpecToJSON(value?: FlavorSpec | null): any {
         'disk': value.disk,
         'architecture': ArchitectureToJSON(value.architecture),
         'gpu': GpuSpecToJSON(value.gpu),
+        'pinnedOnly': value.pinnedOnly,
     };
 }
 

@@ -26,6 +26,14 @@ export interface KubernetesClusterFeatures {
      * @memberof KubernetesClusterFeatures
      */
     hardwareEnablement: boolean;
+    /**
+     * Enables the bundled Gateway API support. Disable this if you
+     * intend to run your own Gateway API implementation, to avoid
+     * conflicts with the bundled one. Defaults to true.
+     * @type {boolean}
+     * @memberof KubernetesClusterFeatures
+     */
+    gatewayApi?: boolean;
 }
 
 /**
@@ -49,6 +57,7 @@ export function KubernetesClusterFeaturesFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'hardwareEnablement': json['hardwareEnablement'],
+        'gatewayApi': !exists(json, 'gatewayApi') ? undefined : json['gatewayApi'],
     };
 }
 
@@ -62,6 +71,7 @@ export function KubernetesClusterFeaturesToJSON(value?: KubernetesClusterFeature
     return {
         
         'hardwareEnablement': value.hardwareEnablement,
+        'gatewayApi': value.gatewayApi,
     };
 }
 

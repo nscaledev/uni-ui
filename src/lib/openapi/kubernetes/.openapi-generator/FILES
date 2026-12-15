@@ -1,4 +1,5 @@
 apis/DefaultApi.ts
+apis/VersionApi.ts
 apis/index.ts
 index.ts
 models/Architecture.ts
@@ -44,12 +45,9 @@ models/ResourceMetadata.ts
 models/ResourceProvisioningStatus.ts
 models/ResourceReadMetadata.ts
 models/ResourceWriteMetadata.ts
+models/ServiceVersionRead.ts
 models/StaticResourceMetadata.ts
 models/Tag.ts
-models/VirtualKubernetesClusterRead.ts
-models/VirtualKubernetesClusterSpec.ts
-models/VirtualKubernetesClusterWorkloadPool.ts
-models/VirtualKubernetesClusterWrite.ts
 models/Volume.ts
 models/index.ts
 runtime.ts
